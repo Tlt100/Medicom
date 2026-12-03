@@ -2401,3 +2401,46 @@ mark.cite.active {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* ---------- Denial reason decoder ---------- */
+.reasons-form .btn {
+  justify-self: start;
+}
+.reasons-form textarea {
+  font: inherit;
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  min-height: 88px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+}
+.reasons-pick {
+  margin-top: 24px;
+}
+.reasons-results {
+  margin-top: 24px;
+}
+.reason-card h2,
+.code-card h2 {
+  font-size: 1.3rem;
+  margin: 0 0 6px;
+}
+.reason-card h3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 18px 0 6px;
+  color: var(--navy-900);
+}
+.reason-says {
+  font-weight: 600;
+}
+.code-card {
+  border-left-color: var(--navy-900);
+}

@@ -19,6 +19,9 @@ export function Landing() {
         <EntryChooser />
 
         <p className="hero-links">
+          <Link to="/reasons" className="text-link">
+            Decode a denial reason <Icon name="arrow" size={16} />
+          </Link>
           <Link to="/prices" className="text-link">
             Compare a price with Medicare <Icon name="arrow" size={16} />
           </Link>

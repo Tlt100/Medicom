@@ -291,6 +291,88 @@ _CLAIMS = [
         "price is what applies to someone paying cash.",
         ("cfr-45-180",),
     ),
+    # ------------------------------------------------------------ denial reasons (the reason decoder)
+    Claim(
+        "denial_code_meaning",
+        "Federal rules for most job-based and individual plans say the reason in a denial notice must include the denial code "
+        "and its meaning. If a code isn’t explained, ask your plan what it means.",
+        ("cfr-45-147-136", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "ask_diagnosis_treatment_codes",
+        "You can ask your plan for the diagnosis and treatment codes on a denied claim and what they mean. Asking for them "
+        "doesn’t count as an appeal.",
+        ("cfr-45-147-136", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "ask_claim_documents",
+        "You can ask your plan for free copies of the documents, records and other information relevant to your claim.",
+        ("cfr-29-2560-503-1", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "ask_plan_provision",
+        "Under federal claims rules for job-based plans, a denial notice must point to the specific plan provision the denial is based on.",
+        ("cfr-29-2560-503-1", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "ask_rule_used",
+        "If the plan relied on an internal rule, guideline or protocol, the notice must describe it or say you can get a free "
+        "copy on request.",
+        ("cfr-29-2560-503-1", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "medically_necessary_meaning",
+        "HealthCare.gov defines medically necessary care as services or supplies needed to diagnose or treat an illness, "
+        "injury, condition, disease or its symptoms that meet accepted standards of medicine.",
+        ("hcgov-glossary-medically-necessary",),
+    ),
+    Claim(
+        "ask_clinical_judgment",
+        "For a denial based on medical necessity, the plan must explain the scientific or clinical judgment behind it, "
+        "applied to your situation, or tell you that you can get that explanation free on request.",
+        ("cfr-29-2560-503-1", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "appealable_denials",
+        "HealthCare.gov lists denials for a benefit your plan doesn’t offer, care from a provider outside the plan’s network, "
+        "and care that’s “not medically necessary” among the kinds you can file an internal appeal for.",
+        ("hcgov-internal-appeals",),
+    ),
+    Claim(
+        "appeal_doctor_letter",
+        "With an appeal, HealthCare.gov suggests sending any additional information you want the insurer to consider, such "
+        "as a letter from your doctor.",
+        ("hcgov-internal-appeals",),
+    ),
+    Claim(
+        "preauthorization_meaning",
+        "Prior authorization (also called preauthorization or precertification) is your plan’s decision that a service is "
+        "medically necessary. Plans may require it for certain services before you get them, except in an emergency.",
+        ("hcgov-glossary-preauthorization",),
+    ),
+    Claim(
+        "non_preferred_provider_meaning",
+        "A provider outside your plan’s network doesn’t have a contract with your plan to provide services to you. "
+        "HealthCare.gov says you’ll pay more to see one.",
+        ("hcgov-glossary-non-preferred-provider",),
+    ),
+    Claim(
+        "coordination_of_benefits_meaning",
+        "When 2 or more health plans are responsible for paying the same claim, coordination of benefits is how they "
+        "figure out who pays first.",
+        ("hcgov-glossary-coordination-of-benefits",),
+    ),
+    Claim(
+        "missing_information_notice",
+        "If a claim is denied for lack of information, the notice must describe what additional material is needed and explain why.",
+        ("cfr-29-2560-503-1", "dol-filing-a-claim"),
+    ),
+    Claim(
+        "send_missing_information",
+        "The U.S. Department of Labor says to include with your appeal any additional information you want the plan to "
+        "consider, and to get it to the person named in the denial notice within the 180-day appeal period.",
+        ("dol-filing-a-claim",),
+    ),
 ]
 
 CLAIMS: Dict[str, Claim] = {c.id: c for c in _CLAIMS}

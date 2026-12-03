@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 
 const NAV = [
   ...ENTRY_PATHS.map((p) => ({ to: p.route, label: p.navLabel })),
+  { to: '/reasons', label: 'Denial reasons' },
   { to: '/prices', label: 'Prices' },
   { to: '/sources', label: 'Sources' },
 ];

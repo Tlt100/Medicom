@@ -1,0 +1,641 @@
+{
+  "reasons": [
+    {
+      "id": "not-medically-necessary",
+      "label": "Not medically necessary",
+      "says": "The plan decided the care wasn’t needed for your condition, or was experimental.",
+      "phrases": [
+        "medically necessary",
+        "medical necessity",
+        "not necessary",
+        "clinical criteria",
+        "experimental",
+        "investigational",
+        "investigative"
+      ],
+      "next_step": "appeal",
+      "meaning_claim_ids": [
+        "medically_necessary_meaning"
+      ],
+      "next_step_claim_ids": [
+        "appealable_denials",
+        "appeal_doctor_letter"
+      ],
+      "ask_claim_ids": [
+        "ask_clinical_judgment",
+        "ask_rule_used"
+      ],
+      "related_claim_ids": []
+    },
+    {
+      "id": "prior-authorization",
+      "label": "No prior authorization",
+      "says": "The plan needed to approve the care before you got it, and says it wasn’t approved.",
+      "phrases": [
+        "prior authorization",
+        "prior auth",
+        "preauthorization",
+        "pre authorization",
+        "precertification",
+        "pre certification",
+        "prior approval",
+        "no authorization",
+        "not authorized",
+        "authorization was not"
+      ],
+      "next_step": "appeal",
+      "meaning_claim_ids": [
+        "preauthorization_meaning",
+        "prior_auth_reason"
+      ],
+      "next_step_claim_ids": [
+        "internal_appeal_window",
+        "appeal_doctor_letter"
+      ],
+      "ask_claim_ids": [
+        "ask_rule_used",
+        "ask_plan_provision"
+      ],
+      "related_claim_ids": []
+    },
+    {
+      "id": "out-of-network",
+      "label": "Out of network",
+      "says": "The provider or facility isn’t in your plan’s network.",
+      "phrases": [
+        "out of network",
+        "non network",
+        "not in network",
+        "non participating",
+        "nonparticipating",
+        "not participating",
+        "non preferred",
+        "not contracted"
+      ],
+      "next_step": "appeal",
+      "meaning_claim_ids": [
+        "non_preferred_provider_meaning"
+      ],
+      "next_step_claim_ids": [
+        "appealable_denials"
+      ],
+      "ask_claim_ids": [
+        "ask_plan_provision"
+      ],
+      "related_claim_ids": [
+        "nsa_emergency",
+        "nj_out_of_network"
+      ]
+    },
+    {
+      "id": "not-covered",
+      "label": "Not a covered benefit",
+      "says": "The plan says your plan doesn’t cover this service.",
+      "phrases": [
+        "not covered",
+        "non covered",
+        "noncovered",
+        "not a covered",
+        "excluded",
+        "exclusion",
+        "not a benefit",
+        "benefit limit"
+      ],
+      "next_step": "appeal",
+      "meaning_claim_ids": [],
+      "next_step_claim_ids": [
+        "appealable_denials",
+        "appeal_doctor_letter"
+      ],
+      "ask_claim_ids": [
+        "ask_plan_provision",
+        "ask_rule_used"
+      ],
+      "related_claim_ids": []
+    },
+    {
+      "id": "filed-late",
+      "label": "Filed too late",
+      "says": "The plan says the claim reached it after its deadline for filing claims.",
+      "phrases": [
+        "timely filing",
+        "filed late",
+        "late filing",
+        "filing limit",
+        "filing deadline",
+        "untimely",
+        "time limit for filing"
+      ],
+      "next_step": "provider",
+      "meaning_claim_ids": [],
+      "next_step_claim_ids": [
+        "billing_questions_contact_provider"
+      ],
+      "ask_claim_ids": [
+        "ask_plan_provision",
+        "ask_claim_documents"
+      ],
+      "related_claim_ids": []
+    },
+    {
+      "id": "other-insurance",
+      "label": "Other insurance should pay first",
+      "says": "The plan thinks another health plan should pay before it does.",
+      "phrases": [
+        "other insurance",
+        "other coverage",
+        "other health insurance",
+        "primary insurance",
+        "primary payer",
+        "primary carrier",
+        "secondary payer",
+        "coordination of benefits",
+        "cob"
+      ],
+      "next_step": "provider",
+      "meaning_claim_ids": [
+        "coordination_of_benefits_meaning"
+      ],
+      "next_step_claim_ids": [
+        "billing_questions_contact_provider"
+      ],
+      "ask_claim_ids": [
+        "ask_claim_documents"
+      ],
+      "related_claim_ids": []
+    },
+    {
+      "id": "coding-error",
+      "label": "Coding or billing error",
+      "says": "The plan found a problem with how the claim was coded or filled in.",
+      "phrases": [
+        "coding",
+        "invalid code",
+        "incorrect code",
+        "code is invalid",
+        "billing error",
+        "duplicate",
+        "modifier",
+        "inconsistent with"
+      ],
+      "next_step": "provider",
+      "meaning_claim_ids": [],
+      "next_step_claim_ids": [
+        "billing_questions_contact_provider"
+      ],
+      "ask_claim_ids": [
+        "ask_diagnosis_treatment_codes",
+        "ask_itemized_bill"
+      ],
+      "related_claim_ids": [
+        "billed_twice"
+      ]
+    },
+    {
+      "id": "missing-information",
+      "label": "Missing information",
+      "says": "The plan says it needs more information before it can decide.",
+      "phrases": [
+        "more information",
+        "additional information",
+        "missing information",
+        "lack of information",
+        "information requested",
+        "medical records",
+        "records requested",
+        "incomplete",
+        "not received"
+      ],
+      "next_step": "send-info",
+      "meaning_claim_ids": [
+        "missing_information_notice"
+      ],
+      "next_step_claim_ids": [
+        "send_missing_information"
+      ],
+      "ask_claim_ids": [
+        "ask_claim_documents"
+      ],
+      "related_claim_ids": []
+    }
+  ],
+  "code_claim_ids": [
+    "denial_code_meaning",
+    "ask_diagnosis_treatment_codes"
+  ],
+  "general_claim_ids": [
+    "ask_claim_documents",
+    "internal_appeal_window"
+  ],
+  "claims": {
+    "denial_code_meaning": {
+      "id": "denial_code_meaning",
+      "text": "Federal rules for most job-based and individual plans say the reason in a denial notice must include the denial code and its meaning. If a code isn’t explained, ask your plan what it means.",
+      "sources": [
+        {
+          "id": "cfr-45-147-136",
+          "title": "Internal claims and appeals and external review processes (Affordable Care Act)",
+          "citation": "45 CFR § 147.136",
+          "authority": "U.S. Department of Health and Human Services",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.136",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "ask_diagnosis_treatment_codes": {
+      "id": "ask_diagnosis_treatment_codes",
+      "text": "You can ask your plan for the diagnosis and treatment codes on a denied claim and what they mean. Asking for them doesn’t count as an appeal.",
+      "sources": [
+        {
+          "id": "cfr-45-147-136",
+          "title": "Internal claims and appeals and external review processes (Affordable Care Act)",
+          "citation": "45 CFR § 147.136",
+          "authority": "U.S. Department of Health and Human Services",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.136",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "ask_claim_documents": {
+      "id": "ask_claim_documents",
+      "text": "You can ask your plan for free copies of the documents, records and other information relevant to your claim.",
+      "sources": [
+        {
+          "id": "cfr-29-2560-503-1",
+          "title": "Claims procedure for employee benefit plans (ERISA)",
+          "citation": "29 CFR § 2560.503-1",
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "internal_appeal_window": {
+      "id": "internal_appeal_window",
+      "text": "For most job-based and individual health plans, you get at least 180 days after receiving a denial to file an internal appeal.",
+      "sources": [
+        {
+          "id": "hcgov-internal-appeals",
+          "title": "Internal appeals",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+          "source_type": "educational",
+          "verification": "verified"
+        },
+        {
+          "id": "cfr-29-2560-503-1",
+          "title": "Claims procedure for employee benefit plans (ERISA)",
+          "citation": "29 CFR § 2560.503-1",
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
+          "source_type": "regulation",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "medically_necessary_meaning": {
+      "id": "medically_necessary_meaning",
+      "text": "HealthCare.gov defines medically necessary care as services or supplies needed to diagnose or treat an illness, injury, condition, disease or its symptoms that meet accepted standards of medicine.",
+      "sources": [
+        {
+          "id": "hcgov-glossary-medically-necessary",
+          "title": "Medically necessary (HealthCare.gov glossary)",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/glossary/medically-necessary/",
+          "source_type": "official-resource",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "appealable_denials": {
+      "id": "appealable_denials",
+      "text": "HealthCare.gov lists denials for a benefit your plan doesn’t offer, care from a provider outside the plan’s network, and care that’s “not medically necessary” among the kinds you can file an internal appeal for.",
+      "sources": [
+        {
+          "id": "hcgov-internal-appeals",
+          "title": "Internal appeals",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+          "source_type": "educational",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "appeal_doctor_letter": {
+      "id": "appeal_doctor_letter",
+      "text": "With an appeal, HealthCare.gov suggests sending any additional information you want the insurer to consider, such as a letter from your doctor.",
+      "sources": [
+        {
+          "id": "hcgov-internal-appeals",
+          "title": "Internal appeals",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+          "source_type": "educational",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "ask_clinical_judgment": {
+      "id": "ask_clinical_judgment",
+      "text": "For a denial based on medical necessity, the plan must explain the scientific or clinical judgment behind it, applied to your situation, or tell you that you can get that explanation free on request.",
+      "sources": [
+        {
+          "id": "cfr-29-2560-503-1",
+          "title": "Claims procedure for employee benefit plans (ERISA)",
+          "citation": "29 CFR § 2560.503-1",
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "ask_rule_used": {
+      "id": "ask_rule_used",
+      "text": "If the plan relied on an internal rule, guideline or protocol, the notice must describe it or say you can get a free copy on request.",
+      "sources": [
+        {
+          "id": "cfr-29-2560-503-1",
+          "title": "Claims procedure for employee benefit plans (ERISA)",
+          "citation": "29 CFR § 2560.503-1",
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "preauthorization_meaning": {
+      "id": "preauthorization_meaning",
+      "text": "Prior authorization (also called preauthorization or precertification) is your plan’s decision that a service is medically necessary. Plans may require it for certain services before you get them, except in an emergency.",
+      "sources": [
+        {
+          "id": "hcgov-glossary-preauthorization",
+          "title": "Preauthorization (HealthCare.gov glossary)",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/glossary/preauthorization/",
+          "source_type": "official-resource",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "prior_auth_reason": {
+      "id": "prior_auth_reason",
+      "text": "Under CMS’s prior authorization rule (CMS-0057-F), Medicare Advantage plans, Medicaid programs, and plans on the federal marketplace must give a specific reason when they deny a prior authorization request (drug requests excluded). That reason goes to your provider, so ask them for it.",
+      "sources": [
+        {
+          "id": "cms-0057-f-fact-sheet",
+          "title": "CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)",
+          "citation": "CMS-0057-F; see 42 CFR 422.122(a), 42 CFR 431.80(a), 45 CFR 156.223(a)",
+          "authority": "Centers for Medicare & Medicaid Services",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "ask_plan_provision": {
+      "id": "ask_plan_provision",
+      "text": "Under federal claims rules for job-based plans, a denial notice must point to the specific plan provision the denial is based on.",
+      "sources": [
+        {
+          "id": "cfr-29-2560-503-1",
+          "title": "Claims procedure for employee benefit plans (ERISA)",
+          "citation": "29 CFR § 2560.503-1",
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "non_preferred_provider_meaning": {
+      "id": "non_preferred_provider_meaning",
+      "text": "A provider outside your plan’s network doesn’t have a contract with your plan to provide services to you. HealthCare.gov says you’ll pay more to see one.",
+      "sources": [
+        {
+          "id": "hcgov-glossary-non-preferred-provider",
+          "title": "Non-preferred provider (HealthCare.gov glossary)",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/glossary/non-preferred-provider/",
+          "source_type": "official-resource",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "nsa_emergency": {
+      "id": "nsa_emergency",
+      "text": "Under the federal No Surprises Act, if your plan covers emergency care, you generally can’t be charged more for emergency services than your in-network cost-sharing (copayment, deductible or coinsurance). Some protections depend on the setting and can be waived by signing a consent form for some non-emergency care.",
+      "sources": [
+        {
+          "id": "cms-nsa-insurance",
+          "title": "Know your rights when using insurance (No Surprises Act)",
+          "citation": null,
+          "authority": "Centers for Medicare & Medicaid Services",
+          "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/know-your-rights/insurance",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "nj_out_of_network": {
+      "id": "nj_out_of_network",
+      "text": "For plans regulated in New Jersey, NJ DOBI says providers can’t bill you above your in-network cost-sharing for emergency or urgent care, or for inadvertent out-of-network care at an in-network facility (P.L.2018, c.32). Report such a bill to your insurer.",
+      "sources": [
+        {
+          "id": "nj-dobi-out-of-network",
+          "title": "Out-of-network Consumer Protection, Transparency, Cost Containment, and Accountability Act",
+          "citation": "P.L.2018, c.32",
+          "authority": "New Jersey Department of Banking and Insurance",
+          "url": "https://www.nj.gov/dobi/division_consumers/insurance/outofnetwork.html",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "billing_questions_contact_provider": {
+      "id": "billing_questions_contact_provider",
+      "text": "For questions about a bill, or an error on your bill or EOB, CMS says to contact your provider or facility.",
+      "sources": [
+        {
+          "id": "cms-read-bill",
+          "title": "How to read your medical bill",
+          "citation": null,
+          "authority": "Centers for Medicare & Medicaid Services",
+          "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/how-read-your-bill",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "coordination_of_benefits_meaning": {
+      "id": "coordination_of_benefits_meaning",
+      "text": "When 2 or more health plans are responsible for paying the same claim, coordination of benefits is how they figure out who pays first.",
+      "sources": [
+        {
+          "id": "hcgov-glossary-coordination-of-benefits",
+          "title": "Coordination of benefits (HealthCare.gov glossary)",
+          "citation": null,
+          "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+          "url": "https://www.healthcare.gov/glossary/coordination-of-benefits/",
+          "source_type": "official-resource",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "ask_itemized_bill": {
+      "id": "ask_itemized_bill",
+      "text": "CMS suggests asking the provider’s billing department for a list of the costs for each item or service you’re being billed for.",
+      "sources": [
+        {
+          "id": "cms-bill-errors",
+          "title": "Check your medical bill for errors",
+          "citation": null,
+          "authority": "Centers for Medicare & Medicaid Services",
+          "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/check-your-bill-errors",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "billed_twice": {
+      "id": "billed_twice",
+      "text": "CMS suggests checking that you weren’t billed twice for the same service, and contacting the provider’s billing department if you think you were.",
+      "sources": [
+        {
+          "id": "cms-bill-errors",
+          "title": "Check your medical bill for errors",
+          "citation": null,
+          "authority": "Centers for Medicare & Medicaid Services",
+          "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/check-your-bill-errors",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "missing_information_notice": {
+      "id": "missing_information_notice",
+      "text": "If a claim is denied for lack of information, the notice must describe what additional material is needed and explain why.",
+      "sources": [
+        {
+          "id": "cfr-29-2560-503-1",
+          "title": "Claims procedure for employee benefit plans (ERISA)",
+          "citation": "29 CFR § 2560.503-1",
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
+          "source_type": "regulation",
+          "verification": "verified"
+        },
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    },
+    "send_missing_information": {
+      "id": "send_missing_information",
+      "text": "The U.S. Department of Labor says to include with your appeal any additional information you want the plan to consider, and to get it to the person named in the denial notice within the 180-day appeal period.",
+      "sources": [
+        {
+          "id": "dol-filing-a-claim",
+          "title": "Filing a Claim for Your Health Benefits",
+          "citation": null,
+          "authority": "U.S. Department of Labor, Employee Benefits Security Administration",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
+          "source_type": "agency-guidance",
+          "verification": "verified"
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "scope_note": "These are the rules for job-based and individual health plans. Medicare, Medicare Advantage and Medicaid plans have their own notices and appeal steps: follow the ones in your letter."
+}

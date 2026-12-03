@@ -13,12 +13,14 @@ Federal regulation text was retrieved from the eCFR versioner API (current as of
 import datetime as dt
 from typing import Any, Dict, List
 
-REGISTRY_VERSION = 5
-LAST_REVIEWED = dt.date(2026, 10, 19)
+REGISTRY_VERSION = 6
+LAST_REVIEWED = dt.date(2026, 12, 3)
 
 _CHECKED = "2026-10-16"
 _CHECKED_BILLS = "2026-10-19"
+_CHECKED_REASONS = "2026-12-03"
 _ECFR = {"date": "2026-10-15", "date_label": "eCFR text current as of"}
+_ECFR_REASONS = {"date": "2026-12-01", "date_label": "eCFR text current as of"}
 
 RAW_SOURCES: List[Dict[str, Any]] = [
     # ------------------------------------------------------------------ Federal: private plans
@@ -30,11 +32,11 @@ RAW_SOURCES: List[Dict[str, Any]] = [
         "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-G/part-2560/section-2560.503-1",
         "jurisdiction": "US-Federal",
         "source_type": "regulation",
-        "topics": ["internal-appeal", "urgent", "plan-type"],
-        **_ECFR,
-        "last_checked": _CHECKED,
+        "topics": ["internal-appeal", "urgent", "plan-type", "denial-notice"],
+        **_ECFR_REASONS,
+        "last_checked": _CHECKED_REASONS,
         "verification": "verified",
-        "version": 1,
+        "version": 2,
         "excerpts": [
             {
                 "locator": "§ 2560.503-1(h)(3)(i)",
@@ -43,6 +45,26 @@ RAW_SOURCES: List[Dict[str, Any]] = [
             {
                 "locator": "§ 2560.503-1(f)(2)(i)",
                 "text": "In the case of a claim involving urgent care, the plan administrator shall notify the claimant of the plan's benefit determination (whether adverse or not) as soon as possible, taking into account the medical exigencies, but not later than 72 hours after receipt of the claim by the plan",
+            },
+            {
+                "locator": "§ 2560.503-1(g)(1)(ii)",
+                "text": "Reference to the specific plan provisions on which the determination is based;",
+            },
+            {
+                "locator": "§ 2560.503-1(g)(1)(iii)",
+                "text": "A description of any additional material or information necessary for the claimant to perfect the claim and an explanation of why such material or information is necessary;",
+            },
+            {
+                "locator": "§ 2560.503-1(g)(1)(v)(A)",
+                "text": "If an internal rule, guideline, protocol, or other similar criterion was relied upon in making the adverse determination, either the specific rule, guideline, protocol, or other similar criterion; or a statement that such a rule, guideline, protocol, or other similar criterion was relied upon in making the adverse determination and that a copy of such rule, guideline, protocol, or other criterion will be provided free of charge to the claimant upon request;",
+            },
+            {
+                "locator": "§ 2560.503-1(g)(1)(v)(B)",
+                "text": "If the adverse benefit determination is based on a medical necessity or experimental treatment or similar exclusion or limit, either an explanation of the scientific or clinical judgment for the determination, applying the terms of the plan to the claimant's medical circumstances, or a statement that such explanation will be provided free of charge upon request.",
+            },
+            {
+                "locator": "§ 2560.503-1(h)(2)(iii)",
+                "text": "Provide that a claimant shall be provided, upon request and free of charge, reasonable access to, and copies of, all documents, records, and other information relevant to the claimant's claim for benefits.",
             },
         ],
     },
@@ -54,12 +76,12 @@ RAW_SOURCES: List[Dict[str, Any]] = [
         "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.136",
         "jurisdiction": "US-Federal",
         "source_type": "regulation",
-        "topics": ["internal-appeal", "external-review"],
-        **_ECFR,
-        "last_checked": _CHECKED,
+        "topics": ["internal-appeal", "external-review", "denial-notice"],
+        **_ECFR_REASONS,
+        "last_checked": _CHECKED_REASONS,
         "verification": "verified",
         "review_note": "Does not apply to grandfathered health plans. Whether the state or federal external review process applies depends on plan type.",
-        "version": 1,
+        "version": 2,
         "excerpts": [
             {
                 "locator": "§ 147.136(d)(2)(i)",
@@ -68,6 +90,14 @@ RAW_SOURCES: List[Dict[str, Any]] = [
             {
                 "locator": "§ 147.136(b)(2)(iii)",
                 "text": "A plan and issuer subject to the requirements of this paragraph (b)(2) are required to provide continued coverage pending the outcome of an appeal.",
+            },
+            {
+                "locator": "§ 147.136(b)(2)(ii)(E)(2)",
+                "text": "The plan and issuer must provide to participants, beneficiaries and enrollees, as soon as practicable, upon request, the diagnosis code and its corresponding meaning, and the treatment code and its corresponding meaning, associated with any adverse benefit determination or final internal adverse benefit determination. The plan or issuer must not consider a request for such diagnosis and treatment information, in itself, to be a request for an internal appeal under this paragraph (b) or an external review under paragraphs (c) and (d) of this section.",
+            },
+            {
+                "locator": "§ 147.136(b)(2)(ii)(E)(3)",
+                "text": "The plan and issuer must ensure that the reason or reasons for the adverse benefit determination or final internal adverse benefit determination includes the denial code and its corresponding meaning, as well as a description of the plan's or issuer's standard, if any, that was used in denying the claim.",
             },
         ],
     },
@@ -78,10 +108,10 @@ RAW_SOURCES: List[Dict[str, Any]] = [
         "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/filing-a-claim-for-your-health-benefits",
         "jurisdiction": "US-Federal",
         "source_type": "agency-guidance",
-        "topics": ["internal-appeal", "external-review", "plan-type"],
-        "last_checked": _CHECKED,
+        "topics": ["internal-appeal", "external-review", "plan-type", "denial-notice"],
+        "last_checked": _CHECKED_REASONS,
         "verification": "verified",
-        "version": 2,
+        "version": 3,
         "excerpts": [
             {
                 "locator": "Introduction",
@@ -100,6 +130,38 @@ RAW_SOURCES: List[Dict[str, Any]] = [
                 "locator": "Additional Rules for Plans Not Grandfathered under the Affordable Care Act",
                 "text": "plans that are not grandfathered under the Affordable Care Act must provide for external review of claim denials by an independent party.",
             },
+            {
+                "locator": "Waiting For a Decision on Your Claim",
+                "text": "A reference to any specific plan provision relied upon for the denial;",
+            },
+            {
+                "locator": "Waiting For a Decision on Your Claim",
+                "text": "If denied for a lack of information, a description of any additional material needed and an explanation of why it's necessary;",
+            },
+            {
+                "locator": "Waiting For a Decision on Your Claim",
+                "text": "If denied based on rules, guidelines, or protocols, either a description of the rules, guidelines, or protocols relied upon in denying the claim, or a statement that a free copy of such items will be provided upon request;",
+            },
+            {
+                "locator": "Waiting For a Decision on Your Claim",
+                "text": "If denied based on medical necessity or experimental treatment or similar exclusion or limit, an explanation of the scientific or clinical judgment for the denial, applying the terms of the plan to your medical circumstances, or a statement that an explanation will be provided for free upon request; and",
+            },
+            {
+                "locator": "Appealing a Denied Claim",
+                "text": "The plan must provide you copies of documents, records, and other information relevant to your claim for free if you request them.",
+            },
+            {
+                "locator": "Appealing a Denied Claim",
+                "text": "Be sure to include in your appeal all information related to your claim, particularly any additional information or evidence that you want the plan to consider, and get it to the person specified in the denial notice before the end of the 180-day period.",
+            },
+            {
+                "locator": "Additional Rules for Plans Not Grandfathered under the Affordable Care Act",
+                "text": "Provide detail in all claims denial notices on the claim involved, the reason for denial (including the denial code and meaning), any available internal and external appeals processes, and consumer assistance information;",
+            },
+            {
+                "locator": "Additional Rules for Plans Not Grandfathered under the Affordable Care Act",
+                "text": "Provide, on request, diagnosis and treatment codes (and their meanings) for any denied claim;",
+            },
         ],
     },
     {
@@ -109,10 +171,10 @@ RAW_SOURCES: List[Dict[str, Any]] = [
         "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
         "jurisdiction": "US-Federal",
         "source_type": "educational",
-        "topics": ["internal-appeal"],
-        "last_checked": _CHECKED,
+        "topics": ["internal-appeal", "denial-notice"],
+        "last_checked": _CHECKED_REASONS,
         "verification": "verified",
-        "version": 1,
+        "version": 2,
         "excerpts": [
             {
                 "locator": "Filing deadline",
@@ -125,6 +187,23 @@ RAW_SOURCES: List[Dict[str, Any]] = [
             {
                 "locator": "Decision timing",
                 "text": "Your internal appeals must be completed within 60 days if your appeal is for a service you’ve already received.",
+            },
+            {
+                "locator": "What kinds of denials can be appealed?",
+                "text": "The plan might issue a denial because:",
+            },
+            {"locator": "What kinds of denials can be appealed?", "text": "The benefit isn’t offered under your health plan"},
+            {
+                "locator": "What kinds of denials can be appealed?",
+                "text": "You received health services from a health provider or facility that isn’t in your plan’s approved network",
+            },
+            {
+                "locator": "What kinds of denials can be appealed?",
+                "text": "The requested service or treatment is “not medically necessary”",
+            },
+            {
+                "locator": "You file an internal appeal",
+                "text": "Submit any additional information that you want the insurer to consider, such as a letter from the doctor.",
             },
         ],
     },
@@ -416,6 +495,89 @@ RAW_SOURCES: List[Dict[str, Any]] = [
                 "text": "When a provider bills you for the difference between the provider’s charge and the allowed amount.",
             },
             {"locator": "Definition", "text": "A preferred provider may not balance bill you for covered services."},
+        ],
+    },
+    {
+        "id": "hcgov-glossary-medically-necessary",
+        "title": "Medically necessary (HealthCare.gov glossary)",
+        "citation": None,
+        "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+        "url": "https://www.healthcare.gov/glossary/medically-necessary/",
+        "jurisdiction": "US-Federal",
+        "source_type": "official-resource",
+        "topics": ["denial-notice"],
+        "last_checked": _CHECKED_REASONS,
+        "verification": "verified",
+        "version": 1,
+        "excerpts": [
+            {
+                "locator": "Definition",
+                "text": "Health care services or supplies needed to diagnose or treat an illness, injury, condition, disease or its symptoms and that meet accepted standards of medicine.",
+            },
+        ],
+    },
+    {
+        "id": "hcgov-glossary-preauthorization",
+        "title": "Preauthorization (HealthCare.gov glossary)",
+        "citation": None,
+        "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+        "url": "https://www.healthcare.gov/glossary/preauthorization/",
+        "jurisdiction": "US-Federal",
+        "source_type": "official-resource",
+        "topics": ["denial-notice"],
+        "last_checked": _CHECKED_REASONS,
+        "verification": "verified",
+        "version": 1,
+        "excerpts": [
+            {
+                "locator": "Definition",
+                "text": "A decision by your health insurer or plan that a health care service, treatment plan, prescription drug or durable medical equipment is medically necessary.",
+            },
+            {"locator": "Definition", "text": "Sometimes called prior authorization, prior approval or precertification."},
+            {
+                "locator": "Definition",
+                "text": "Your health insurance or plan may require preauthorization for certain services before you receive them, except in an emergency.",
+            },
+            {"locator": "Definition", "text": "Preauthorization isn’t a promise your health insurance or plan will cover the cost."},
+        ],
+    },
+    {
+        "id": "hcgov-glossary-non-preferred-provider",
+        "title": "Non-preferred provider (HealthCare.gov glossary)",
+        "citation": None,
+        "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+        "url": "https://www.healthcare.gov/glossary/non-preferred-provider/",
+        "jurisdiction": "US-Federal",
+        "source_type": "official-resource",
+        "topics": ["denial-notice", "billing"],
+        "last_checked": _CHECKED_REASONS,
+        "verification": "verified",
+        "version": 1,
+        "excerpts": [
+            {
+                "locator": "Definition",
+                "text": "A provider who doesn’t have a contract with your health insurer or plan to provide services to you.",
+            },
+            {"locator": "Definition", "text": "You’ll pay more to see a non-preferred provider."},
+        ],
+    },
+    {
+        "id": "hcgov-glossary-coordination-of-benefits",
+        "title": "Coordination of benefits (HealthCare.gov glossary)",
+        "citation": None,
+        "authority": "HealthCare.gov (Centers for Medicare & Medicaid Services)",
+        "url": "https://www.healthcare.gov/glossary/coordination-of-benefits/",
+        "jurisdiction": "US-Federal",
+        "source_type": "official-resource",
+        "topics": ["denial-notice", "billing"],
+        "last_checked": _CHECKED_REASONS,
+        "verification": "verified",
+        "version": 1,
+        "excerpts": [
+            {
+                "locator": "Definition",
+                "text": "A way to figure out who pays first when 2 or more health insurance plans are responsible for paying the same medical claim.",
+            },
         ],
     },
     {

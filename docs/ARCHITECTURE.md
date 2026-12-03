@@ -26,13 +26,14 @@ Browser (React + TypeScript, Vite)
                         ├─ bill_check/             EOB and bill line items (registered as "eob" and "bill"), matching and
                         │                          flags, synthetic pairs: POST /api/bill-check/compare,
                         │                          GET /api/bill-check/samples, POST /api/bill-check/samples/{id}
-                        └─ uninsured/              versioned rules only: GET /api/uninsured/rules (no endpoint accepts income)
+                        ├─ uninsured/              versioned rules only: GET /api/uninsured/rules (no endpoint accepts income)
+                        └─ reasons/                denial reason decoder: GET /api/reasons (no endpoint accepts letter text)
 ```
 
 The frontend mirrors the split: `src/core/` (api clients for http, documents, sources and triage; the layout, document viewer,
 triage and source-link components; shared helpers), `src/features/denials/` (Navigator page, field cards, action plan) and
 `src/features/bill-check/` (bill check page), `src/features/uninsured/` (questions, eligibility math, 115% calculator) and
-`src/features/prices/` (price context page). The price table itself is `core/components/PriceContext.tsx`, used by the
+`src/features/prices/` (price context page) and `src/features/reasons/` (denial reason decoder, matching in `decode.ts`). The price table itself is `core/components/PriceContext.tsx`, used by the
 prices page and the bill check.
 `src/pages/` holds the general pages (landing, sources, about). Tests on both sides fail if core imports a feature, or one feature
 imports another.
@@ -45,7 +46,7 @@ exposes its routers in `ROUTERS`; `app.py` mounts them. Until a type is register
 `eob` and `bill` are registered.
 
 - **Frontend:** static SPA built by Vite, served by Vercel's CDN. Routes: `/`, `/navigator`, `/bill-check`, `/uninsured`,
-  `/sources`, `/about`. The landing page's main action is "What did you receive?" (`core/components/EntryChooser.tsx`), driven by
+  `/reasons`, `/prices`, `/sources`, `/about`. The landing page's main action is "What did you receive?" (`core/components/EntryChooser.tsx`), driven by
   `src/core/paths.ts`, the single list of workflows and whether each is `ready`. A path that isn't ready is labelled
   "Coming soon" in the chooser and links to a page that explains what it will and won't do, with no upload control; the backend
   refuses its document type independently (see below).
@@ -122,6 +123,22 @@ household income never leaves the device and there is no endpoint that accepts i
   Statuses are "may be eligible", "check with the hospital", "not based on income" or "doesn't apply"; tests ban promises
   and words like "illegal".
 
+## Denial reason decoder
+
+`GET /api/reasons` publishes eight common denial reasons (`features/reasons/reasons.py`). Each has a short restatement of
+what the letter says, the phrases that identify it, a next step (an appeal, the provider's billing office, or sending what's
+missing) and lists of claim ids for what it means, the next step, what to ask for and related rules. Everything beyond the
+restatement is a claim from `core/claims.py` with its sources (HealthCare.gov glossary and internal-appeals page, 29 CFR
+§ 2560.503-1(g) and (h), 45 CFR § 147.136(b)(2)(ii)(E), DOL's *Filing a Claim for Your Health Benefits*).
+
+- **Matching runs in the browser** (`src/features/reasons/decode.ts`): text is lowercased, punctuation becomes spaces, and
+  phrases match whole words, so pasted text never reaches the server. A test checks the route list has no POST.
+- **Insurer codes** (group codes such as CO-50 or PR-1, remark codes such as N130) are recognized but never decoded: the
+  standard code lists are licensed, and federal rules say the denial notice must include the denial code and its meaning.
+  The page says so and cites the rule.
+- Scope: the notice rules cited are for job-based and individual plans (not grandfathered plans); the page says Medicare,
+  Medicare Advantage and Medicaid plans have their own notices.
+
 ## Price context (Medicare reference amounts)
 
 `core/benchmarks/data.py` holds 16 common services (office visits, emergency visits, imaging, ECG, therapy). Each amount is
@@ -182,7 +199,7 @@ See [SECURITY.md](../SECURITY.md) for the threat model and the latest review.
 
 ## Testing
 
-- **Backend (pytest):** Medicare amounts for both NJ localities match CMS's formula, constants traced to sources; uninsured rules traced to source text and no income endpoint; bill check (money and column parsing, line-item matching, each flag, sample arithmetic, wording),
+- **Backend (pytest):** Medicare amounts for both NJ localities match CMS's formula, constants traced to sources; uninsured rules traced to source text and no income endpoint; reason decoder (every statement a known claim, normalized phrases owned by one reason, no endpoint that accepts letter text); bill check (money and column parsing, line-item matching, each flag, sample arithmetic, wording),
   registry validation rules, official-domain URLs, uncertainty flags, API responses, security headers, invalid
   input handling, body-size limit, module boundaries, document-type routing (unbuilt types refused), citation checks.
 - **Frontend (Vitest + Testing Library + axe):** poverty-line boundaries just under, at and over 200/300/500%, 115% cap math,

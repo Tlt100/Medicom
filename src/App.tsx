@@ -7,6 +7,7 @@ import { Navigator } from './features/denials/Navigator';
 import { Uninsured } from './features/uninsured/Uninsured';
 import { NotFound } from './pages/NotFound';
 import { Prices } from './features/prices/Prices';
+import { Reasons } from './features/reasons/Reasons';
 import { Sources } from './pages/Sources';
 
 export function App() {
@@ -17,6 +18,7 @@ export function App() {
         <Route path="navigator" element={<Navigator />} />
         <Route path="bill-check" element={<BillCheck />} />
         <Route path="uninsured" element={<Uninsured />} />
+        <Route path="reasons" element={<Reasons />} />
         <Route path="prices" element={<Prices />} />
         <Route path="sources" element={<Sources />} />
         <Route path="about" element={<About />} />

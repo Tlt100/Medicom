@@ -47,6 +47,7 @@ describe('Navigation', () => {
       ['Denial letter', '/navigator'],
       ['Bill check', '/bill-check'],
       ['No insurance', '/uninsured'],
+      ['Denial reasons', '/reasons'],
       ['Prices', '/prices'],
       ['Sources', '/sources'],
     ]);

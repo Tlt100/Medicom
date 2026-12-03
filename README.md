@@ -40,6 +40,7 @@ The tone is calm and neutral. The goal is member clarity, not an adversarial sta
 | Expansion, step 4a | Bill check: compare an EOB with a bill line by line; differences worth asking about, each cited; three synthetic sample pairs | **Done** |
 | Expansion, step 4b | Uninsured NJ hospital bills: Charity Care bands and the 2008 limit (under 500% of poverty: no more than 115% of Medicare), versioned 2026 poverty guidelines; estimate runs in the browser, income never sent | **Done** |
 | Expansion, step 4c | Price context: 16 common services with New Jersey Medicare physician fee schedule amounts (CMS RVU26D, both NJ localities), next to the bill's charge and the hospital's published price; on `/prices` and inside the bill check | **Done** |
+| Expansion, step 4d | Denial reason decoder on `/reasons`: paste or pick a reason (not medically necessary, no prior authorization, out of network, not covered, filed too late, other insurance first, coding error, missing information) and see what it means, the next step and what to ask for, each statement cited; insurer codes such as CO-50 are recognized but not decoded (the plan must explain them); matching runs in the browser | **Done** |
 
 Later phases (not being built yet): medical-records access, privacy complaints, policy-document explorer, privacy-preserving analytics.
 

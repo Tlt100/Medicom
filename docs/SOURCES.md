@@ -1,6 +1,6 @@
 # Source verification report
 
-Last reviewed: **2026-10-19**. Registry version 5. The registry itself is in
+Last reviewed: **2026-12-03**. Registry version 6. The registry itself is in
 [`backend/patientshield/core/sources/registry.py`](../backend/patientshield/core/sources/registry.py).
 
 Federal regulations were read from the eCFR versioner API (text current as of 2026-10-15). Agency pages were read directly in a
@@ -36,6 +36,24 @@ Page text was fetched directly and every excerpt was checked word for word again
 Caveats recorded in the registry: the No Surprises Act protections depend on the setting and exclude ground ambulance; the NJ
 entry is DOBI's summary, not the statute text, and reaches self-funded plans only if they opted in. The app shows surprise-billing
 rules only as "may apply" context, never as a conclusion.
+
+### Denial reasons (checked 2026-12-03, for the reason decoder)
+
+Regulation text was read from the eCFR versioner API (current as of 2026-12-01; unchanged from the earlier versions read).
+HealthCare.gov and DOL pages were fetched directly and every excerpt was checked word for word against the page text.
+
+| Topic | What was confirmed | Source |
+| --- | --- | --- |
+| Denial codes | The reason in a denial notice must include the denial code and its meaning, and the plan's standard used; diagnosis and treatment codes and their meanings on request, and asking is not an appeal | 45 CFR § 147.136(b)(2)(ii)(E)(2)-(3); DOL, *Filing a Claim for Your Health Benefits* |
+| Denial notice contents | Specific plan provision; additional information needed and why; internal rule or a free copy on request; for medical necessity or experimental denials, the clinical judgment or a free explanation on request; free copies of documents relevant to the claim | 29 CFR § 2560.503-1(g)(1)(ii), (iii), (v)(A)-(B), (h)(2)(iii); DOL guide |
+| What can be appealed | Benefit not offered, out-of-network provider, "not medically necessary"; send additional information such as a letter from the doctor | HealthCare.gov, *Internal appeals* |
+| Plain meanings | Medically necessary; preauthorization (also prior authorization or precertification, not a promise to pay); non-preferred provider; coordination of benefits | HealthCare.gov glossary |
+
+Not used: the X12 claim adjustment reason codes (CARC) and group codes. Their use in software needs an X12 license, so the
+decoder recognizes them and points the reader to the plan, which must explain its own codes. The HealthCare.gov internal
+appeals page has a stray control character inside "won’t" in its "What kinds of denials can be appealed?" sentence, so only
+the next sentence is quoted. Not confirmed: a deadline for filing claims with private plans (plans set their own); the
+decoder says only that the notice must name the plan provision it used.
 
 ### Uninsured New Jersey patients (checked 2026-10-19)
 
