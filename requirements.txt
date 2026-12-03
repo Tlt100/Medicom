@@ -4,6 +4,6 @@ fastapi==0.143.3
 starlette==1.8.0
 anyio==4.15.1
 pydantic==2.13.5
-pypdf==6.21.0
+pypdf==6.21.4
 # Lets pypdf open AES-encrypted PDFs that restrict printing or editing but have no open password.
 cryptography==50.0.2
